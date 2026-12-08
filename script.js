@@ -242,7 +242,7 @@ function renderPhotos() {
                 (a, b) => b.id - a.id
             );
 
-    for (const photo of sortedPhotos) {
+    for (const [index, photo] of sortedPhotos.entries()) {
 
         /*写真一枚分の箱を追加*/
         const photoItem = document.createElement("div");
@@ -355,11 +355,13 @@ function renderPhotos() {
 
         if (photo.tags.length === 0) {
 
-            tagText.textContent = "---";
+        tagText.textContent =
+        `${index + 1}. ---`;
 
         } else {
 
-            tagText.textContent = photo.tags.join(", ");
+        tagText.textContent =
+        `${index + 1}. ${photo.tags.join(", ")}`;
 
         }
 
@@ -686,7 +688,7 @@ restoreInput.addEventListener(
 
         photos = [];
 
-        for (const [index, item] of data.entries()) {
+        for (const item of data) {
 
             const imageFile =
                 base64ToFile(
@@ -712,9 +714,7 @@ restoreInput.addEventListener(
                 /*thumbnail:
                     thumbnail,*/
 
-                tags: (item.tags || []).map(
-                    tag => `${index + 1}. ${tag}`
-                    ),
+                tags: item.tags || [],
 
                 /*thumbnailPosition:
                     item.thumbnailPosition || "center"*/
