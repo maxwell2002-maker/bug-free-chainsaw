@@ -686,7 +686,7 @@ restoreInput.addEventListener(
 
         photos = [];
 
-        for (const item of data) {
+        for (const [index, item] of data.entries()) {
 
             const imageFile =
                 base64ToFile(
@@ -712,8 +712,9 @@ restoreInput.addEventListener(
                 /*thumbnail:
                     thumbnail,*/
 
-                tags:
-                    item.tags || [],
+                tags: (item.tags || []).map(
+                    tag => `${index + 1}. ${tag}`
+                    ),
 
                 /*thumbnailPosition:
                     item.thumbnailPosition || "center"*/
